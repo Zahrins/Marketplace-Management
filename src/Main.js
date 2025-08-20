@@ -21,7 +21,7 @@ function Main() {
       <header id="header" className="header-css">
         <MainNavbar />
       </header>
-      
+
       {location.pathname === "/main" && (
         <Carousel style={{ marginLeft: '90px' }} className="dashboard">
         <Carousel.Item className="carousel-custom">
@@ -49,7 +49,7 @@ function Main() {
         </Carousel.Item>
       </Carousel>
       )}
-      
+
       <main>
         <MainSidenav />
         <div className="content">

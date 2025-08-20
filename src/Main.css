@@ -2,7 +2,7 @@
 main {
   display: flex;
   flex: 1;
-  background-image: url(images/9e9b6c4e5d35963f3c3b28969a9a63f8.jpg);
+  background:rgb(241, 242, 242);
   background-repeat: no-repeat; 
   background-size: cover; 
   background-position: center; 
@@ -56,6 +56,7 @@ main {
   justify-content: right;
   background-color: #d2dfe0;
   border-radius: 40px;
+  padding: 8px;
 }
 .web-nav{
   background-color: #d2dfe0;
@@ -72,7 +73,7 @@ main {
   padding: 0;
 }
 :root {
-  --main-color: #685cfe;
+  --main-color: #65aed2;
   --main-transition: 0.5s all ease-in-out;
 }
 body {
@@ -85,7 +86,7 @@ body {
 .sidebar {
   width: 100px;
   background-color: #d2dfe0;
-  padding: 0px;
+  padding: 8px;
   position: fixed;
   border-top-right-radius: 15px;
   border-bottom-right-radius: 15px;
@@ -94,8 +95,19 @@ body {
   transform: translateY(-50%);
   overflow: hidden;
   transition: var(--main-transition);
+  margin-right: 10px;
   
 }
+
+.sidebar .dots {
+  width: 60px;
+  margin: 0 auto 20px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0;
+}
+
 .sidebar:hover {
   width: 300px;
 }
@@ -107,24 +119,41 @@ body {
   height: 100%;
   object-fit: cover;
 }
+
+.sidebar .dots img {
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.sidebar:hover .dots img {
+  transform: scale(1.1);
+}
+
+/* Navigation Lists */
 .sidebar ul {
-  padding-bottom: 30px;
+  padding: 0;
+  margin: 0 0 20px 17px;
   list-style: none;
 }
+
+.sidebar ul:last-child {
+  margin-bottom: 0;
+}
+
+/* Section Labels */
 .sidebar ul span {
-  color: #fafbfd;
+  color: #666;
   text-transform: uppercase;
-  font-weight: 400;
-  font-size: 13px;
+  font-weight: 500;
+  font-size: 11px;
   display: block;
-  padding-bottom: 8px;
-  padding-top: 0px;
-  padding-right: 0px;
+  padding: 15px 20px 10px 20px;
+  letter-spacing: 1px;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s ease;
 }
-.sidebar ul li {
-  padding-left: 10px;
-  transition: var(--main-transition);
-}
+
 .sidebar:hover ul li {
   padding-left: 0px;
 }
@@ -183,23 +212,80 @@ body {
   height: 100%;
   width: 15px;
 }
-.carousel-custom{
-  height:fit-content;
+.dashboard {
+  height: 70vh; /* Tinggi carousel maksimal 70% dari viewport */
+  max-height: 500px; /* Batas maksimal tinggi */
 }
-.image-carousel{
-  width: 100%;
+
+.carousel-custom {
   height: 100%;
-  object-fit: cover;
 }
-.carousel-caption{
-  margin-bottom: 2cm;
+
+.image-carousel {
+  height: 90vh !important; /* Full tinggi layar */
+  max-height: none !important; /* Hilangkan batas maksimal */
+  width: 100%;
+  object-fit: cover; /* Agar gambar tidak terdistorsi */
 }
-.carousel-caption h3{
-  color: #191a19;
+
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  padding: 20px;
+  left: 20px;
+  right: 20px;
 }
-.carousel-caption p{
-  color: #333;
+
+.carousel-caption h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-transform: capitalize;
 }
+
+.carousel-caption p {
+  font-size: 1.1rem;
+  margin-bottom: 0;
+  opacity: 0.9;
+}
+
+/* Carousel Controls */
+.carousel-control-prev,
+.carousel-control-next {
+  width: 50px;
+  height: 50px;
+  background: black;
+  border-radius: 50%;
+  filter: invert(1);
+  transform: translateY(100%);
+}
+
+.carousel-control-prev {
+  left: 20px;
+}
+
+.carousel-control-next {
+  right: 20px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Carousel Indicators */
+.carousel-indicators {
+  bottom: 10px;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin: 0 5px;
+}
+
 .border-box{
   border: 1px solid rgb(241, 236, 236);
   padding: 20px;
@@ -217,23 +303,21 @@ body {
   background-color: white;
 }
 .border-box:hover{
-  background: linear-gradient(rgb(248, 246, 246), rgb(108, 110, 110), rgb(193, 247, 234), rgb(226, 241, 238));
+  background: slategray;
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
-  text-fill-color: transparent;
   animation: animate 7s linier infinite;
+  cursor: pointer;
 }
 .dashboard h4 {
   margin-bottom: 1cm;
   font-family: Arial, sans-serif;
   font-size: 24px;
   font-weight: bold;
-  background: linear-gradient(black, rgb(108, 110, 110), rgb(126, 185, 171), rgb(58, 119, 105));
+  background: rgb(47, 47, 48);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  text-fill-color: transparent;
   animation: animate 7s linier infinite;
 }
 
@@ -302,11 +386,10 @@ body {
 }
 .text-style{
   font-weight: 500;
-  background: linear-gradient(black, rgb(108, 110, 110), rgb(126, 185, 171), rgb(170, 97, 164));
+  background: rgb(106, 110, 113);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  text-fill-color: transparent;
   animation: animate 7s linier infinite;
 }
 .text-small{
@@ -346,8 +429,8 @@ body {
 }
 .check-box label{
   color: black;
-  margin-top:
 }
+
 .check-tab label{
   color: black;
 }
@@ -376,7 +459,7 @@ body {
 }
 .product-grid__item:hover{
   box-shadow: #333;
-  transform: scale(1.15) translateZ(0);
+  transform: scale(1.10) translateZ(0);
 }
 .product-grid__imagen{
   text-align: center;
@@ -493,8 +576,10 @@ button:disabled {
 }
 .input-form{
   border-radius: 5px;
+  margin-top: 10px;
   margin-left: 10px;
   margin-right: 10px;
+  padding-bottom: 30px;
 }
 .form{
   border-radius: 5px;
